@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Botanical Garden | Member Access</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 15% 20%, #526b4d 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #354c39 0%, transparent 35%),
+                #172c20;
+            color: #f5f1e6;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 420px;
+            padding: 45px;
+            background: #f3f0e5;
+            color: #253b2c;
+            border: 1px solid rgba(210, 190, 140, 0.5);
+            border-radius: 18px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box::before {
+            content: "❧";
+            position: absolute;
+            top: -30px;
+            right: 10px;
+            font-size: 130px;
+            color: rgba(92, 119, 83, 0.09);
+            transform: rotate(-25deg);
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #294b35;
+        }
+
+        .subtitle {
+            color: #788575;
+            text-align: center;
+            margin: 12px 0 32px;
+            font-size: 14px;
+        }
+
+        .divider {
+            width: 55px;
+            height: 2px;
+            background: #b69a61;
+            margin: 18px auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 17px;
+            border: 1px solid #d6d9cb;
+            border-radius: 9px;
+            background: #fffef9;
+            color: #253b2c;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #68856a;
+            box-shadow: 0 0 0 3px rgba(104,133,106,0.15);
+        }
+
+        input::placeholder {
+            color: #9ba395;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 9px;
+            background: #365b40;
+            color: #fffdf3;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            background: #243f2d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(36,63,45,0.2);
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 20px;
+            background: #f5dfd8;
+            color: #9b4035;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .hint {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #dedfd3;
+            color: #879080;
+            font-size: 11px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9ba995;
+            font-size: 11px;
+            margin-top: 28px;
+        }
+
+        @media(max-width: 480px) {
+            .box {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="icon">🌿</div>
+
+    <h1>Botanical Garden</h1>
+
+    <div class="divider"></div>
+
+    <p class="subtitle">
+        Welcome back to your little green sanctuary.
+    </p>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+        >
+
+        <button type="submit">
+            Enter the Garden →
+        </button>
+
+    </form>
+
+    <div class="hint">
+        🌱 PRIVATE MEMBER ACCESS · EST. 2026
+    </div>
+
+    <div class="footer">
+        Cultivating nature, one day at a time.
+    </div>
+
+</div>
+
+</body>
+</html>

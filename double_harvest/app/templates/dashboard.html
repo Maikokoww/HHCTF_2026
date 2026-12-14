@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Botanical Garden | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #edf0e5;
+            color: #293c2e;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        nav {
+            min-height: 75px;
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #233d2c;
+            color: #f4f0e5;
+            border-bottom: 2px solid #b79b63;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 600;
+        }
+
+        .brand span {
+            color: #c6bd8b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .nav-links span {
+            color: #d4ddc9;
+        }
+
+        .nav-links a {
+            color: #d6ddcb;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #e3c88c;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            color: #294b35;
+        }
+
+        .welcome p {
+            color: #84907d;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .card {
+            padding: 32px;
+            margin-bottom: 25px;
+            background: #fbfaf4;
+            border: 1px solid #dce1d4;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(38,60,42,0.06);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #34543b;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+        }
+
+        .card-description {
+            color: #899386;
+            font-size: 13px;
+        }
+
+        .balance-card {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(205,195,140,0.2), transparent 35%),
+                #34543b;
+            color: #f7f3e8;
+            border: none;
+        }
+
+        .balance-card h2 {
+            color: #f7f3e8;
+        }
+
+        .balance-card::after {
+            content: "❧";
+            position: absolute;
+            right: 20px;
+            bottom: -55px;
+            font-size: 180px;
+            color: rgba(255,255,255,0.06);
+            transform: rotate(-20deg);
+        }
+
+        .credits {
+            font-family: 'Playfair Display', serif;
+            font-size: 58px;
+            font-weight: 600;
+            color: #e0cc91;
+            margin: 12px 0 0;
+        }
+
+        .credits-label {
+            color: #c8d5c5;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .coupon {
+            padding: 25px;
+            background: #edf1e6;
+            border: 1px dashed #a5b59a;
+            border-radius: 12px;
+        }
+
+        .coupon-title {
+            color: #36583c;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+        }
+
+        .coupon p {
+            color: #788574;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .coupon-code {
+            display: inline-block;
+            padding: 10px 16px;
+            margin: 12px 0;
+            background: #dce6d5;
+            border: 1px solid #c1d0b8;
+            border-radius: 7px;
+            font-family: monospace;
+            color: #34543b;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .coupon-value {
+            color: #8a967f;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #496d4d;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2d4934;
+            transform: translateY(-2px);
+        }
+
+        .reset {
+            background: #7b8468;
+        }
+
+        .reset:hover {
+            background: #616b51;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e2eddf;
+            border: 1px solid #bdd1b7;
+            border-radius: 9px;
+            color: #426447;
+            font-size: 14px;
+        }
+
+        .warning {
+            color: #a36d35;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .win {
+            background: #e3eddf;
+            border: 2px solid #91b28b;
+        }
+
+        .win h2 {
+            color: #365e3b;
+        }
+
+        .flag {
+            display: block;
+            margin-top: 15px;
+            padding: 16px;
+            background: #284832;
+            border-radius: 8px;
+            color: #e4d69f;
+            font-family: monospace;
+            font-size: 16px;
+            word-break: break-all;
+        }
+
+        .instance {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #d5ddce;
+            color: #9aa492;
+            font-size: 11px;
+            font-family: monospace;
+            text-align: center;
+        }
+
+        .leaf-decoration {
+            color: #a5b48d;
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                padding: 18px 22px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .card {
+                padding: 23px;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .credits {
+                font-size: 46px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="brand">
+        🌿 <span>Botanical</span> Garden
+    </div>
+
+    <div class="nav-links">
+
+        <span>Welcome, {{ username }}</span>
+
+        <a href="/reset">Reset</a>
+
+        <a href="/logout">Logout</a>
+
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>Your Garden Sanctuary</h1>
+
+        <p>
+            Every little contribution helps your garden grow. 🌱
+        </p>
+
+    </div>
+
+    <!-- BALANCE -->
+
+    <div class="card balance-card">
+
+        <h2>🌿 Your garden balance</h2>
+
+        <div class="credits">
+            {{ credits }}
+        </div>
+
+        <div class="credits-label">
+            Garden Credits
+        </div>
+
+    </div>
+
+    <!-- COUPON -->
+
+    <div class="card">
+
+        <h2>
+            <span class="leaf-decoration">✿</span>
+            Welcome Gift
+        </h2>
+
+        <p class="card-description">
+            A little gift to celebrate your membership in our garden.
+        </p>
+
+        <div class="coupon">
+
+            <div class="coupon-title">
+                The Gardener's Special Reward
+            </div>
+
+            <p>
+                Redeem this botanical gift to receive
+                <strong>{{ coupon.value }}</strong>
+                garden credits.
+            </p>
+
+            <div class="coupon-code">
+                {{ coupon.code }}
+            </div>
+
+            {% if coupon.used %}
+
+                <p class="warning">
+                    🌾 This gift has already been collected.
+                </p>
+
+            {% else %}
+
+                <form method="POST" action="/redeem">
+
+                    <button type="submit">
+                        🌱 Collect my gift
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        {% if message %}
+
+            <div class="message">
+                {{ message }}
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- VICTORY -->
+
+    {% if won %}
+
+    <div class="card win">
+
+        <h2>
+            🌸 Challenge completed!
+        </h2>
+
+        <p>
+            Congratulations! You successfully completed
+            the botanical garden challenge.
+        </p>
+
+        <p>
+            Your special reward:
+        </p>
+
+        <code class="flag">
+            {{ flag }}
+        </code>
+
+    </div>
+
+    {% endif %}
+
+    <!-- DEBUG INFO -->
+
+    <div class="instance">
+
+        🌿 Garden instance: {{ game_id }}
+
+        <p>BOTANICAL GARDEN · GROW WITH NATURE</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
