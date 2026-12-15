@@ -16,7 +16,7 @@ This repository contains the challenges I created for the event, covering differ
 - **Occasion:** Erasmus Exchange
 - **Format:** Capture The Flag (CTF)
 - **Focus:** Cybersecurity & Hacking
-- **Organized by:** The HHCTF team
+- **Organized by:** Hénallux & Högskolan i Halmstad
 
 ## 🧩 Challenges
 
